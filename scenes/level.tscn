@@ -1,6 +1,10 @@
-[gd_scene load_steps=2 format=3 uid="uid://dwgt0blk7spk0"]
+[gd_scene load_steps=3 format=3 uid="uid://dwgt0blk7spk0"]
 
 [ext_resource type="Script" path="res://scripts/Level.cs" id="1_jlk1y"]
+[ext_resource type="PackedScene" uid="uid://bxkasv4faos6j" path="res://scenes/player.tscn" id="2_8qh55"]
 
 [node name="Level" type="Node2D"]
 script = ExtResource("1_jlk1y")
+
+[node name="Player" parent="." instance=ExtResource("2_8qh55")]
+position = Vector2(213, 133)
