@@ -32,7 +32,6 @@ public partial class Player : CharacterBody2D
                 _vector.Y = _terminalVelocity;
                 Velocity = _vector;
             }
-            GD.Print("Velocity: " + Velocity);
         }
 
         if (Input.IsActionJustPressed("jump") && IsOnFloor())
@@ -41,10 +40,41 @@ public partial class Player : CharacterBody2D
         }
 
         _direction = Input.GetAxis("moveLeft", "moveRight");
+        if (_direction != 0)
+        {
+            _animatedSprite.FlipH = (_direction < 0);
+        }
+
         _vector.X = _direction * _speed;
         Velocity = _vector;
 
 
         MoveAndSlide();
+
+        UpdateAnimations(_direction);
+    }
+
+    private void UpdateAnimations(float direction)
+    {
+        if (IsOnFloor())
+        {
+            if (direction == 0)
+            {
+                _animatedSprite.Play("idle");
+            } else
+            {
+                _animatedSprite.Play("run");
+            }
+        }
+        else
+        {
+            if (Velocity.Y < 0)
+            {
+                _animatedSprite.Play("jump");
+            } else
+            {
+                _animatedSprite.Play("fall");
+            }
+        }
     }
 }
