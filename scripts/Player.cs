@@ -32,6 +32,10 @@ public partial class Player : CharacterBody2D
                 _vector.Y = _terminalVelocity;
                 Velocity = _vector;
             }
+        } else
+        {
+            _vector.Y = 0;
+            Velocity = _vector;
         }
 
         if (Input.IsActionJustPressed("jump") && IsOnFloor())
@@ -47,7 +51,6 @@ public partial class Player : CharacterBody2D
 
         _vector.X = _direction * _speed;
         Velocity = _vector;
-
 
         MoveAndSlide();
 

@@ -3,9 +3,12 @@ using System;
 
 public partial class Level : Node2D
 {
+	private Marker2D _startPosition;
+
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+		_startPosition = GetNode<Marker2D>("StartPosition");
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -19,5 +22,11 @@ public partial class Level : Node2D
 		{
 			GetTree().ReloadCurrentScene();
 		}
+	}
+
+	private void OnDeathzoneBodyEntered(Player body)
+    {
+		body.Velocity = Vector2.Zero;
+		body.GlobalPosition = _startPosition.GlobalPosition;
 	}
 }

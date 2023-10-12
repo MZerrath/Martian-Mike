@@ -200,6 +200,8 @@ animations = [{
 size = Vector2(13, 23)
 
 [node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 5
 script = ExtResource("1_ac1sn")
 _jumpForce = 200.0
 
@@ -214,3 +216,4 @@ position = Vector2(0.5, -11.5)
 shape = SubResource("RectangleShape2D_fgs2y")
 
 [node name="Camera2D" type="Camera2D" parent="."]
+limit_bottom = 255

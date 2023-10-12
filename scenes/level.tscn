@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://dwgt0blk7spk0"]
+[gd_scene load_steps=6 format=3 uid="uid://dwgt0blk7spk0"]
 
 [ext_resource type="Script" path="res://scripts/Level.cs" id="1_jlk1y"]
 [ext_resource type="PackedScene" uid="uid://bxkasv4faos6j" path="res://scenes/player.tscn" id="2_8qh55"]
@@ -7,6 +7,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_58x8h"]
 size = Vector2(322, 20)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nnccv"]
+size = Vector2(1999, 32)
+
 [node name="Level" type="Node2D"]
 script = ExtResource("1_jlk1y")
 
@@ -14,7 +17,8 @@ script = ExtResource("1_jlk1y")
 position = Vector2(213, 133)
 
 [node name="Ground" type="StaticBody2D" parent="."]
-position = Vector2(196, 217)
+position = Vector2(196, 245)
+collision_mask = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="Ground"]
 modulate = Color(0, 0, 0, 1)
@@ -24,3 +28,17 @@ texture = ExtResource("3_33mr6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
 shape = SubResource("RectangleShape2D_58x8h")
+
+[node name="Deathzone" type="Area2D" parent="."]
+position = Vector2(0, 279)
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Deathzone"]
+position = Vector2(230, 21)
+shape = SubResource("RectangleShape2D_nnccv")
+
+[node name="StartPosition" type="Marker2D" parent="."]
+position = Vector2(213, 122)
+
+[connection signal="body_entered" from="Deathzone" to="." method="OnDeathzoneBodyEntered"]
