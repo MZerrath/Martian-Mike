@@ -1,0 +1,96 @@
+[gd_scene load_steps=14 format=3 uid="uid://b828ofjm4ee20"]
+
+[ext_resource type="Script" path="res://scripts/JumpPad.cs" id="1_byeqx"]
+[ext_resource type="Texture2D" uid="uid://dx2o528oxmamo" path="res://assets/textures/other/Idle.png" id="1_hhssm"]
+[ext_resource type="Texture2D" uid="uid://d1hyo87nwu0wk" path="res://assets/textures/other/Jump (28x28).png" id="2_42erv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wrv2o"]
+atlas = ExtResource("2_42erv")
+region = Rect2(0, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8nmj"]
+atlas = ExtResource("2_42erv")
+region = Rect2(28, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2pqah"]
+atlas = ExtResource("2_42erv")
+region = Rect2(56, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gc01t"]
+atlas = ExtResource("2_42erv")
+region = Rect2(84, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rpkwb"]
+atlas = ExtResource("2_42erv")
+region = Rect2(112, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vts7x"]
+atlas = ExtResource("2_42erv")
+region = Rect2(140, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kgvxk"]
+atlas = ExtResource("2_42erv")
+region = Rect2(168, 0, 28, 28)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p3guo"]
+atlas = ExtResource("2_42erv")
+region = Rect2(196, 0, 28, 28)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g0e6k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_hhssm")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wrv2o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a8nmj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2pqah")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gc01t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rpkwb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vts7x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kgvxk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p3guo")
+}],
+"loop": false,
+"name": &"jump",
+"speed": 20.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uhsqu"]
+size = Vector2(21, 2)
+
+[node name="JumpPad" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_byeqx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -14)
+sprite_frames = SubResource("SpriteFrames_g0e6k")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, -12)
+shape = SubResource("RectangleShape2D_uhsqu")
+
+[connection signal="body_entered" from="." to="." method="OnBodyEntered"]

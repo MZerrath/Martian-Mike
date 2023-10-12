@@ -26,7 +26,10 @@ public partial class Level : Node2D
 
 	private void OnDeathzoneBodyEntered(Player body)
     {
-		body.Velocity = Vector2.Zero;
-		body.GlobalPosition = _startPosition.GlobalPosition;
+		if (body is Player)
+		{
+            body.Velocity = Vector2.Zero;
+            body.GlobalPosition = _startPosition.GlobalPosition;
+        }
 	}
 }

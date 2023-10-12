@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://dwgt0blk7spk0"]
+[gd_scene load_steps=7 format=3 uid="uid://dwgt0blk7spk0"]
 
 [ext_resource type="Script" path="res://scripts/Level.cs" id="1_jlk1y"]
 [ext_resource type="PackedScene" uid="uid://bxkasv4faos6j" path="res://scenes/player.tscn" id="2_8qh55"]
 [ext_resource type="Texture2D" uid="uid://c1dnxpthqt10j" path="res://assets/textures/player/Fall (32x32).png" id="3_33mr6"]
+[ext_resource type="PackedScene" uid="uid://b828ofjm4ee20" path="res://scenes/jump_pad.tscn" id="4_paa4i"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_58x8h"]
 size = Vector2(322, 20)
@@ -40,5 +41,12 @@ shape = SubResource("RectangleShape2D_nnccv")
 
 [node name="StartPosition" type="Marker2D" parent="."]
 position = Vector2(213, 122)
+
+[node name="JumpPad" parent="." instance=ExtResource("4_paa4i")]
+position = Vector2(267, 235)
+
+[node name="JumpPad2" parent="." instance=ExtResource("4_paa4i")]
+position = Vector2(139, 235)
+_jumpForce = 350.0
 
 [connection signal="body_entered" from="Deathzone" to="." method="OnDeathzoneBodyEntered"]

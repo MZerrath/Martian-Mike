@@ -40,7 +40,7 @@ public partial class Player : CharacterBody2D
 
         if (Input.IsActionJustPressed("jump") && IsOnFloor())
         {
-            _vector.Y = -_jumpForce;
+            Jump(_jumpForce);
         }
 
         _direction = Input.GetAxis("moveLeft", "moveRight");
@@ -55,6 +55,12 @@ public partial class Player : CharacterBody2D
         MoveAndSlide();
 
         UpdateAnimations(_direction);
+    }
+
+    public void Jump(float force)
+    {
+        _vector.Y = -force;
+        Velocity = _vector;
     }
 
     private void UpdateAnimations(float direction)
