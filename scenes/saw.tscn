@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://d3pbmpvv74l8h"]
+
+[ext_resource type="Script" path="res://scripts/Trap.cs" id="1_esxkk"]
+[ext_resource type="Texture2D" uid="uid://iimidbcal75r" path="res://assets/textures/other/Saw.png" id="1_qhye4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w1vt6"]
+radius = 18.0278
+
+[node name="Saw" type="Node2D"]
+script = ExtResource("1_esxkk")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_qhye4")
+hframes = 8
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_w1vt6")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[connection signal="body_entered" from="Area2D" to="." method="OnArea2DBodyEntered"]

@@ -4,10 +4,12 @@ using System;
 public partial class Level : Node2D
 {
 	private Marker2D _startPosition;
+	private Player _player;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+		_player = GetNode<Player>("Player");
 		_startPosition = GetNode<Marker2D>("StartPosition");
 	}
 
@@ -28,8 +30,18 @@ public partial class Level : Node2D
     {
 		if (body is Player)
 		{
-            body.Velocity = Vector2.Zero;
-            body.GlobalPosition = _startPosition.GlobalPosition;
+            ResetPlayer();
         }
 	}
+
+	private void OnTrapTouchedPlayer()
+	{
+		ResetPlayer();
+	}
+
+	private void ResetPlayer()
+	{
+        _player.Velocity = Vector2.Zero;
+        _player.GlobalPosition = _startPosition.GlobalPosition;
+    }
 }
