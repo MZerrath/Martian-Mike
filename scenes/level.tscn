@@ -62,5 +62,3 @@ position = Vector2(72, 216)
 position = Vector2(355, 220)
 
 [connection signal="body_entered" from="Deathzone" to="." method="OnDeathzoneBodyEntered"]
-[connection signal="TouchedPlayer" from="Traps/Saw" to="." method="OnTrapTouchedPlayer"]
-[connection signal="TouchedPlayer" from="Traps/SpikeBall" to="." method="OnTrapTouchedPlayer"]

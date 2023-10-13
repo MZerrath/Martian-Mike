@@ -14,6 +14,14 @@ public partial class Level : Node2D
 		_startPosition = GetNode<Marker2D>("StartPosition");
 
 		Array<Node> traps = GetTree().GetNodesInGroup("traps");
+		
+		foreach (Node trap in traps)
+		{
+			// Note: This is yet another workaround to make work in C#; you have to convert Nodes into Trap type,
+			// even if the Nodes themselves are Traps!
+			Trap trapSignaller = trap as Trap;
+			trapSignaller.TouchedPlayer += OnTrapTouchedPlayer;
+		}
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

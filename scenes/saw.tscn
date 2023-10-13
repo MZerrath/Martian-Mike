@@ -44,7 +44,7 @@ _data = {
 "spin": SubResource("Animation_j7mvo")
 }
 
-[node name="Saw" type="Node2D"]
+[node name="Saw" type="Node2D" groups=["traps"]]
 script = ExtResource("1_esxkk")
 
 [node name="Area2D" type="Area2D" parent="."]
@@ -58,7 +58,7 @@ hframes = 8
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("CircleShape2D_w1vt6")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." groups=["traps"]]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 autoplay = "spin"
 libraries = {
 "": SubResource("AnimationLibrary_pn5g1")

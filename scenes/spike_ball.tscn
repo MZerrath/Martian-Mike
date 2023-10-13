@@ -44,10 +44,10 @@ _data = {
 "move": SubResource("Animation_0wms1")
 }
 
-[node name="SpikeBall" type="Node2D"]
+[node name="SpikeBall" type="Node2D" groups=["traps"]]
 script = ExtResource("1_mwb7s")
 
-[node name="Area2D" type="Area2D" parent="." groups=["traps"]]
+[node name="Area2D" type="Area2D" parent="."]
 collision_layer = 8
 collision_mask = 2
 
