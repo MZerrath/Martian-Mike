@@ -56,10 +56,10 @@ _jumpForce = 350.0
 [node name="Traps" type="Node2D" parent="."]
 
 [node name="Saw" parent="Traps" instance=ExtResource("5_kgct3")]
-position = Vector2(322, 215)
+position = Vector2(72, 216)
 
 [node name="SpikeBall" parent="Traps" instance=ExtResource("6_pgs1o")]
-position = Vector2(70, 221)
+position = Vector2(355, 220)
 
 [connection signal="body_entered" from="Deathzone" to="." method="OnDeathzoneBodyEntered"]
 [connection signal="TouchedPlayer" from="Traps/Saw" to="." method="OnTrapTouchedPlayer"]
