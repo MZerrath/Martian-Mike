@@ -1,5 +1,6 @@
 using Godot;
-using System;
+// This namespace is used for using the Godot Arrays, rather than the System Arrays.
+using Godot.Collections;
 
 public partial class Level : Node2D
 {
@@ -11,6 +12,8 @@ public partial class Level : Node2D
 	{
 		_player = GetNode<Player>("Player");
 		_startPosition = GetNode<Marker2D>("StartPosition");
+
+		Array<Node> traps = GetTree().GetNodesInGroup("traps");
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

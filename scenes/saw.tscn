@@ -58,7 +58,7 @@ hframes = 8
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 shape = SubResource("CircleShape2D_w1vt6")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." groups=["traps"]]
 autoplay = "spin"
 libraries = {
 "": SubResource("AnimationLibrary_pn5g1")
