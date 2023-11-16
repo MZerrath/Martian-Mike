@@ -1,0 +1,97 @@
+[gd_scene load_steps=14 format=3 uid="uid://dkcaub23gl04l"]
+
+[ext_resource type="Texture2D" uid="uid://cl2x0tgqsln1o" path="res://assets/textures/other/End (Pressed) (64x64).png" id="1_fun87"]
+[ext_resource type="Script" path="res://scripts/Exit.cs" id="1_tiwue"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xqmh4"]
+atlas = ExtResource("1_fun87")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p2qcp"]
+atlas = ExtResource("1_fun87")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oxy8j"]
+atlas = ExtResource("1_fun87")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7rlhs"]
+atlas = ExtResource("1_fun87")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yfmim"]
+atlas = ExtResource("1_fun87")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lvg76"]
+atlas = ExtResource("1_fun87")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7nw0w"]
+atlas = ExtResource("1_fun87")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tsvl7"]
+atlas = ExtResource("1_fun87")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ewef4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xqmh4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p2qcp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oxy8j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7rlhs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yfmim")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lvg76")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7nw0w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tsvl7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 20.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0g6yn"]
+radius = 6.0208
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ckm4h"]
+size = Vector2(34, 8)
+
+[node name="Exit" type="Area2D"]
+position = Vector2(1, 0)
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_tiwue")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-1, -32)
+sprite_frames = SubResource("SpriteFrames_ewef4")
+frame = 7
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, -23)
+shape = SubResource("CircleShape2D_0g6yn")
+debug_color = Color(0.611765, 0.537255, 0.141176, 0.419608)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-1, -4)
+shape = SubResource("RectangleShape2D_ckm4h")

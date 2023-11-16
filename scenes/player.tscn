@@ -201,7 +201,7 @@ size = Vector2(13, 23)
 
 [node name="Player" type="CharacterBody2D" groups=["player"]]
 collision_layer = 2
-collision_mask = 13
+collision_mask = 29
 script = ExtResource("1_ac1sn")
 _jumpForce = 200.0
 

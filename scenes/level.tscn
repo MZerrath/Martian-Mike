@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://dwgt0blk7spk0"]
+[gd_scene load_steps=14 format=3 uid="uid://dwgt0blk7spk0"]
 
 [ext_resource type="Script" path="res://scripts/Level.cs" id="1_jlk1y"]
 [ext_resource type="PackedScene" uid="uid://bxkasv4faos6j" path="res://scenes/player.tscn" id="2_8qh55"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://ds08dh6hfdq8d" path="res://scenes/spike_ball.tscn" id="6_pgs1o"]
 [ext_resource type="PackedScene" uid="uid://cbr1q02xduico" path="res://scenes/tile_map.tscn" id="7_ls26y"]
 [ext_resource type="PackedScene" uid="uid://b121c52oth4xv" path="res://scenes/start.tscn" id="10_n6dcy"]
+[ext_resource type="PackedScene" uid="uid://dkcaub23gl04l" path="res://scenes/exit.tscn" id="11_lumub"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_58x8h"]
 size = Vector2(322, 20)
@@ -22,6 +23,9 @@ script = ExtResource("1_jlk1y")
 
 [node name="Background" parent="." instance=ExtResource("2_wu6jo")]
 backgroundTexture = ExtResource("3_ipwoo")
+
+[node name="Exit" parent="." instance=ExtResource("11_lumub")]
+position = Vector2(312, 208)
 
 [node name="Start" parent="." instance=ExtResource("10_n6dcy")]
 position = Vector2(203, 208)
