@@ -4,16 +4,22 @@ using Godot.Collections;
 
 public partial class Level : Node2D
 {
-	private Marker2D _startPosition;
-	private Player _player;
+	private Start _startPosition;
+	private Player _player = null;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		_player = GetNode<Player>("Player");
-		_startPosition = GetNode<Marker2D>("StartPosition");
+		_startPosition = GetNode<Start>("Start");
 
-		Array<Node> traps = GetTree().GetNodesInGroup("traps");
+        _player = (Player)GetTree().GetFirstNodeInGroup("player");
+
+        if (_player != null)
+        {
+            _player.GlobalPosition = _startPosition.GetSpawnPosition();
+        }
+
+        Array<Node> traps = GetTree().GetNodesInGroup("traps");
 		
 		foreach (Node trap in traps)
 		{
@@ -53,6 +59,6 @@ public partial class Level : Node2D
 	private void ResetPlayer()
 	{
         _player.Velocity = Vector2.Zero;
-        _player.GlobalPosition = _startPosition.GlobalPosition;
+        _player.GlobalPosition = _startPosition.GetSpawnPosition();
     }
 }

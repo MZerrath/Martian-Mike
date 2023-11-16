@@ -1,0 +1,150 @@
+[gd_scene load_steps=22 format=3 uid="uid://b121c52oth4xv"]
+
+[ext_resource type="Texture2D" uid="uid://ditxlfbxh872g" path="res://assets/textures/other/Start.png" id="1_ducip"]
+[ext_resource type="Script" path="res://scripts/Start.cs" id="1_oux81"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4wtph"]
+atlas = ExtResource("1_ducip")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cfkm4"]
+atlas = ExtResource("1_ducip")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wi78l"]
+atlas = ExtResource("1_ducip")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l6uva"]
+atlas = ExtResource("1_ducip")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tgnks"]
+atlas = ExtResource("1_ducip")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qchkq"]
+atlas = ExtResource("1_ducip")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ntuy4"]
+atlas = ExtResource("1_ducip")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5cqa5"]
+atlas = ExtResource("1_ducip")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ndepn"]
+atlas = ExtResource("1_ducip")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tl84w"]
+atlas = ExtResource("1_ducip")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_apaip"]
+atlas = ExtResource("1_ducip")
+region = Rect2(640, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0xpu3"]
+atlas = ExtResource("1_ducip")
+region = Rect2(704, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tqw3t"]
+atlas = ExtResource("1_ducip")
+region = Rect2(768, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_djhrc"]
+atlas = ExtResource("1_ducip")
+region = Rect2(832, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j4dgg"]
+atlas = ExtResource("1_ducip")
+region = Rect2(896, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s03np"]
+atlas = ExtResource("1_ducip")
+region = Rect2(960, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7oxtb"]
+atlas = ExtResource("1_ducip")
+region = Rect2(1024, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_quhen"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4wtph")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cfkm4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wi78l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l6uva")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tgnks")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qchkq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ntuy4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5cqa5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ndepn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tl84w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_apaip")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0xpu3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tqw3t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_djhrc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j4dgg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s03np")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7oxtb")
+}],
+"loop": true,
+"name": &"default",
+"speed": 20.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ej5bl"]
+size = Vector2(34, 8)
+
+[node name="Start" type="StaticBody2D"]
+script = ExtResource("1_oux81")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -32)
+sprite_frames = SubResource("SpriteFrames_quhen")
+autoplay = "default"
+frame_progress = 0.965403
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(11, -4)
+shape = SubResource("RectangleShape2D_ej5bl")
+
+[node name="SpawnPosition" type="Marker2D" parent="."]
+position = Vector2(11, -9)
