@@ -13,6 +13,7 @@ public partial class Player : CharacterBody2D
     private Vector2 _vector = new Vector2();
     private float _direction = 0;
     private AnimatedSprite2D _animatedSprite;
+    private bool _isActive = true;
 
     public override void _Ready()
     {
@@ -38,12 +39,16 @@ public partial class Player : CharacterBody2D
             Velocity = _vector;
         }
 
-        if (Input.IsActionJustPressed("jump") && IsOnFloor())
+        if(_isActive)
         {
-            Jump(_jumpForce);
+            if (Input.IsActionJustPressed("jump") && IsOnFloor())
+            {
+                Jump(_jumpForce);
+            }
+
+            _direction = Input.GetAxis("moveLeft", "moveRight");
         }
 
-        _direction = Input.GetAxis("moveLeft", "moveRight");
         if (_direction != 0)
         {
             _animatedSprite.FlipH = (_direction < 0);
@@ -85,5 +90,11 @@ public partial class Player : CharacterBody2D
                 _animatedSprite.Play("fall");
             }
         }
+    }
+
+    public void SetPlayerActiveFalse()
+    {
+        _direction = 0;
+        _isActive = false;
     }
 }

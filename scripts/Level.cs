@@ -4,13 +4,20 @@ using Godot.Collections;
 
 public partial class Level : Node2D
 {
+	[Export]
+	PackedScene nextLevel = null;
+	[Export]
+	float levelEndPauseTime = 1.5f;
+
 	private Start _startPosition;
+	private Exit _exit;
 	private Player _player = null;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		_startPosition = GetNode<Start>("Start");
+		_exit = GetNode<Exit>("Exit");
 
         _player = (Player)GetTree().GetFirstNodeInGroup("player");
 
@@ -28,6 +35,8 @@ public partial class Level : Node2D
 			Trap trapSignaller = trap as Trap;
 			trapSignaller.TouchedPlayer += OnTrapTouchedPlayer;
 		}
+
+		_exit.BodyEntered += OnExitBodyEntered;
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -61,4 +70,18 @@ public partial class Level : Node2D
         _player.Velocity = Vector2.Zero;
         _player.GlobalPosition = _startPosition.GetSpawnPosition();
     }
+
+	private async void OnExitBodyEntered(Node2D body)
+	{
+		if(body is Player)
+		{
+			if(nextLevel != null)
+			{
+                _exit.Animate();
+                _player.SetPlayerActiveFalse();
+				await ToSignal(GetTree().CreateTimer(levelEndPauseTime), SceneTreeTimer.SignalName.Timeout);
+                GetTree().ChangeSceneToPacked(nextLevel);
+            }
+		}
+	}
 }
