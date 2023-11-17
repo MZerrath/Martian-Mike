@@ -12,12 +12,14 @@ public partial class Level : Node2D
 	private Start _startPosition;
 	private Exit _exit;
 	private Player _player = null;
+	private Area2D _deathZone;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
 		_startPosition = GetNode<Start>("Start");
 		_exit = GetNode<Exit>("Exit");
+		_deathZone = GetNode<Area2D>("Deathzone");
 
         _player = (Player)GetTree().GetFirstNodeInGroup("player");
 
@@ -37,6 +39,7 @@ public partial class Level : Node2D
 		}
 
 		_exit.BodyEntered += OnExitBodyEntered;
+		_deathZone.BodyEntered += OnDeathzoneBodyEntered;
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -52,7 +55,7 @@ public partial class Level : Node2D
 		}
 	}
 
-	private void OnDeathzoneBodyEntered(Player body)
+	private void OnDeathzoneBodyEntered(Node2D body)
     {
 		if (body is Player)
 		{

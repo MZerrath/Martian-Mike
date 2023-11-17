@@ -1,0 +1,30 @@
+[gd_scene load_steps=9 format=3 uid="uid://bq4cy3x108jpk"]
+
+[ext_resource type="Script" path="res://scripts/Level.cs" id="1_4cc4g"]
+[ext_resource type="PackedScene" uid="uid://b121c52oth4xv" path="res://scenes/start.tscn" id="2_jfhpx"]
+[ext_resource type="PackedScene" uid="uid://dkcaub23gl04l" path="res://scenes/exit.tscn" id="3_6xxy5"]
+[ext_resource type="PackedScene" uid="uid://dgfc61rsh3yx3" path="res://scenes/background.tscn" id="4_7wrv4"]
+[ext_resource type="Texture2D" uid="uid://bqkckj288hgs8" path="res://assets/textures/bg/Brown.png" id="5_2g6nf"]
+[ext_resource type="PackedScene" uid="uid://bxkasv4faos6j" path="res://scenes/player.tscn" id="6_485ur"]
+[ext_resource type="PackedScene" uid="uid://bkirqrjfbwg11" path="res://scenes/deathzone.tscn" id="7_mgom8"]
+[ext_resource type="PackedScene" uid="uid://cbr1q02xduico" path="res://scenes/tile_map.tscn" id="8_fd2vr"]
+
+[node name="Level_3" type="Node2D"]
+script = ExtResource("1_4cc4g")
+
+[node name="Start" parent="." instance=ExtResource("2_jfhpx")]
+position = Vector2(136, 176)
+
+[node name="Exit" parent="." instance=ExtResource("3_6xxy5")]
+position = Vector2(417, 192)
+
+[node name="Background" parent="." instance=ExtResource("4_7wrv4")]
+backgroundTexture = ExtResource("5_2g6nf")
+
+[node name="Player" parent="." instance=ExtResource("6_485ur")]
+position = Vector2(147, 168)
+
+[node name="Deathzone" parent="." instance=ExtResource("7_mgom8")]
+
+[node name="TileMap" parent="." instance=ExtResource("8_fd2vr")]
+layer_0/tile_data = PackedInt32Array(851978, 524288, 2, 786442, 524288, 1, 720906, 524288, 0, 851977, 458752, 2, 786441, 458752, 1, 720905, 458752, 0, 851976, 458752, 2, 786440, 458752, 1, 720904, 458752, 0, 851975, 393216, 2, 786439, 393216, 1, 720903, 393216, 0, 786450, 458752, 1, 720914, 458752, 0, 786449, 393216, 1, 786451, 589824, 1, 720913, 393216, 0, 851987, 458752, 2, 851986, 458752, 2, 851988, 524288, 2, 786452, 524288, 0, 851985, 393216, 2, 720915, 524288, 0, 851982, 524288, 2, 786446, 524288, 0, 851981, 393216, 2, 786445, 393216, 0, 851995, 524288, 2, 786459, 524288, 0, 851994, 458752, 2, 786458, 458752, 0, 851993, 458752, 2, 786457, 458752, 0, 851992, 393216, 2, 786456, 393216, 0)
