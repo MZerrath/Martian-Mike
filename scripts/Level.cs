@@ -8,14 +8,20 @@ public partial class Level : Node2D
 	PackedScene nextLevel = null;
 	[Export]
 	float levelEndPauseTime = 1.5f;
+	[Export]
+	int levelTime = 5;
 
 	private Start _startPosition;
 	private Exit _exit;
-	private Player _player = null;
 	private Area2D _deathZone;
+    private int _timeLeft;
+	private bool _playerWins = false;
 
-	// Called when the node enters the scene tree for the first time.
-	public override void _Ready()
+    private Player _player = null;
+	private Timer _timer = null;
+
+    // Called when the node enters the scene tree for the first time.
+    public override void _Ready()
 	{
 		_startPosition = GetNode<Start>("Start");
 		_exit = GetNode<Exit>("Exit");
@@ -40,6 +46,15 @@ public partial class Level : Node2D
 
 		_exit.BodyEntered += OnExitBodyEntered;
 		_deathZone.BodyEntered += OnDeathzoneBodyEntered;
+
+		_timeLeft = levelTime;
+
+		_timer = new Timer();
+		_timer.Name = "Level Timer";
+		_timer.WaitTime = 1;
+		_timer.Timeout += OnLevelTimerTimeout;
+		AddChild(_timer);
+		_timer.Start();
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -82,9 +97,25 @@ public partial class Level : Node2D
 			{
                 _exit.Animate();
                 _player.SetPlayerActiveFalse();
+				_playerWins = true;
 				await ToSignal(GetTree().CreateTimer(levelEndPauseTime), SceneTreeTimer.SignalName.Timeout);
                 GetTree().ChangeSceneToPacked(nextLevel);
             }
 		}
+	}
+
+	private void OnLevelTimerTimeout()
+	{
+		if (!_playerWins)
+		{
+            _timeLeft -= 1;
+            GD.Print(_timeLeft);
+
+            if (_timeLeft < 0)
+            {
+                ResetPlayer();
+                _timeLeft = levelTime;
+            }
+        }
 	}
 }
