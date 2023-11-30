@@ -14,6 +14,7 @@ public partial class Level : Node2D
 	private Start _startPosition;
 	private Exit _exit;
 	private Area2D _deathZone;
+	private Hud _hud;
     private int _timeLeft;
 	private bool _playerWins = false;
 
@@ -26,6 +27,7 @@ public partial class Level : Node2D
 		_startPosition = GetNode<Start>("Start");
 		_exit = GetNode<Exit>("Exit");
 		_deathZone = GetNode<Area2D>("Deathzone");
+		_hud = GetNode<Hud>("UILayer/HUD");
 
         _player = (Player)GetTree().GetFirstNodeInGroup("player");
 
@@ -48,6 +50,7 @@ public partial class Level : Node2D
 		_deathZone.BodyEntered += OnDeathzoneBodyEntered;
 
 		_timeLeft = levelTime;
+		_hud.SetTimeLabel(_timeLeft);
 
 		_timer = new Timer();
 		_timer.Name = "Level Timer";
@@ -109,12 +112,13 @@ public partial class Level : Node2D
 		if (!_playerWins)
 		{
             _timeLeft -= 1;
-            GD.Print(_timeLeft);
+            _hud.SetTimeLabel(_timeLeft);
 
             if (_timeLeft < 0)
             {
                 ResetPlayer();
                 _timeLeft = levelTime;
+                _hud.SetTimeLabel(_timeLeft);
             }
         }
 	}

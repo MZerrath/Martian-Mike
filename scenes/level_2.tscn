@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://wx5n045qk4pi"]
+[gd_scene load_steps=11 format=3 uid="uid://wx5n045qk4pi"]
 
 [ext_resource type="PackedScene" uid="uid://bxkasv4faos6j" path="res://scenes/player.tscn" id="1_4pvci"]
 [ext_resource type="Script" path="res://scripts/Level.cs" id="1_dj6jd"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dgfc61rsh3yx3" path="res://scenes/background.tscn" id="3_6ehmw"]
 [ext_resource type="PackedScene" uid="uid://b121c52oth4xv" path="res://scenes/start.tscn" id="3_rxjlo"]
 [ext_resource type="Texture2D" uid="uid://bjb2aut3dol2g" path="res://assets/textures/bg/Purple.png" id="4_3refr"]
+[ext_resource type="PackedScene" uid="uid://dgyodec8fys7q" path="res://scenes/ui_layer.tscn" id="5_5aa1o"]
 [ext_resource type="PackedScene" uid="uid://bkirqrjfbwg11" path="res://scenes/deathzone.tscn" id="7_ab5r3"]
 [ext_resource type="PackedScene" uid="uid://cbr1q02xduico" path="res://scenes/tile_map.tscn" id="8_c8qdm"]
 
@@ -14,14 +15,16 @@
 script = ExtResource("1_dj6jd")
 nextLevel = ExtResource("2_kr07j")
 
+[node name="Background" parent="." instance=ExtResource("3_6ehmw")]
+backgroundTexture = ExtResource("4_3refr")
+
+[node name="UILayer" parent="." instance=ExtResource("5_5aa1o")]
+
 [node name="Exit" parent="." instance=ExtResource("2_kybe3")]
 position = Vector2(310, 170)
 
 [node name="Start" parent="." instance=ExtResource("3_rxjlo")]
 position = Vector2(209, 170)
-
-[node name="Background" parent="." instance=ExtResource("3_6ehmw")]
-backgroundTexture = ExtResource("4_3refr")
 
 [node name="Player" parent="." instance=ExtResource("1_4pvci")]
 position = Vector2(220, 162)
