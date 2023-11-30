@@ -6,6 +6,6 @@ public partial class WinScreen : Control
 
     private void OnButtonPressed()
     {
-        GetTree().ChangeSceneToFile("res://scenes/level.tscn");
+        GetTree().ChangeSceneToFile("res://scenes/start_menu.tscn");
     }
 }

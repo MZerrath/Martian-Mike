@@ -1,0 +1,77 @@
+[gd_scene load_steps=6 format=3 uid="uid://dy7ps23uidovh"]
+
+[ext_resource type="PackedScene" uid="uid://dgfc61rsh3yx3" path="res://scenes/background.tscn" id="1_oj40c"]
+[ext_resource type="Script" path="res://scripts/StartMenu.cs" id="1_wfixi"]
+[ext_resource type="Texture2D" uid="uid://bjb2aut3dol2g" path="res://assets/textures/bg/Purple.png" id="2_tanjt"]
+[ext_resource type="FontFile" uid="uid://bhifg8eq0nq8o" path="res://assets/fonts/Kenney Pixel Square.ttf" id="3_5sbdk"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_v7r0h"]
+font = ExtResource("3_5sbdk")
+font_size = 48
+font_color = Color(1, 1, 0.545098, 1)
+outline_size = 13
+outline_color = Color(0, 0, 0, 1)
+
+[node name="StartMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wfixi")
+
+[node name="Background" parent="." instance=ExtResource("1_oj40c")]
+backgroundTexture = ExtResource("2_tanjt")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -204.0
+offset_top = -75.0
+offset_right = 204.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Martian Mike"
+label_settings = SubResource("LabelSettings_v7r0h")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StartButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -109.0
+offset_top = 35.0
+offset_right = -41.0
+offset_bottom = 67.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_5sbdk")
+text = "Start"
+
+[node name="QuitButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 24.0
+offset_top = 35.0
+offset_right = 92.0
+offset_bottom = 67.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_5sbdk")
+text = "Quit"
+
+[connection signal="pressed" from="StartButton" to="." method="OnStartButtonPressed"]
+[connection signal="pressed" from="QuitButton" to="." method="OnQuitButtonPressed"]
