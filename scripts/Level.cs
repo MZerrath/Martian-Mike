@@ -7,6 +7,9 @@ public partial class Level : Node2D
 	[Export]
 	PackedScene nextLevel = null;
 	[Export]
+	bool isFinalLevel = false;
+
+	[Export]
 	float levelEndPauseTime = 1.5f;
 	[Export]
 	int levelTime = 5;
@@ -15,6 +18,7 @@ public partial class Level : Node2D
 	private Exit _exit;
 	private Area2D _deathZone;
 	private Hud _hud;
+	private UILayer _uiLayer;
     private int _timeLeft;
 	private bool _playerWins = false;
 
@@ -28,6 +32,7 @@ public partial class Level : Node2D
 		_exit = GetNode<Exit>("Exit");
 		_deathZone = GetNode<Area2D>("Deathzone");
 		_hud = GetNode<Hud>("UILayer/HUD");
+		_uiLayer = GetNode<UILayer>("UILayer");
 
         _player = (Player)GetTree().GetFirstNodeInGroup("player");
 
@@ -96,13 +101,21 @@ public partial class Level : Node2D
 	{
 		if(body is Player)
 		{
-			if(nextLevel != null)
+			if(isFinalLevel || (nextLevel != null))
 			{
                 _exit.Animate();
                 _player.SetPlayerActiveFalse();
 				_playerWins = true;
 				await ToSignal(GetTree().CreateTimer(levelEndPauseTime), SceneTreeTimer.SignalName.Timeout);
-                GetTree().ChangeSceneToPacked(nextLevel);
+
+				if (isFinalLevel)
+				{
+					_uiLayer.ShowWinScreen(true);
+				}
+				else
+				{
+                    GetTree().ChangeSceneToPacked(nextLevel);
+                }
             }
 		}
 	}

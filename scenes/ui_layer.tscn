@@ -1,7 +1,14 @@
-[gd_scene load_steps=2 format=3 uid="uid://dgyodec8fys7q"]
+[gd_scene load_steps=4 format=3 uid="uid://dgyodec8fys7q"]
 
+[ext_resource type="Script" path="res://scripts/UILayer.cs" id="1_ob7d2"]
 [ext_resource type="PackedScene" uid="uid://de6ejp0do2c4o" path="res://scenes/hud.tscn" id="1_vvxh3"]
+[ext_resource type="PackedScene" uid="uid://5uqbqgl15iu2" path="res://scenes/win_screen.tscn" id="3_fy85m"]
 
-[node name="UILayer" type="CanvasLayer"]
+[node name="UILayer" type="CanvasLayer" node_paths=PackedStringArray("_winScreen")]
+script = ExtResource("1_ob7d2")
+_winScreen = NodePath("WinScreen")
 
 [node name="HUD" parent="." instance=ExtResource("1_vvxh3")]
+
+[node name="WinScreen" parent="." instance=ExtResource("3_fy85m")]
+visible = false

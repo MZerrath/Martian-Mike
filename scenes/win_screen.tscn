@@ -1,0 +1,64 @@
+[gd_scene load_steps=4 format=3 uid="uid://5uqbqgl15iu2"]
+
+[ext_resource type="FontFile" uid="uid://bhifg8eq0nq8o" path="res://assets/fonts/Kenney Pixel Square.ttf" id="1_2q1no"]
+[ext_resource type="Script" path="res://scripts/WinScreen.cs" id="1_n8atn"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_aty3i"]
+font = ExtResource("1_2q1no")
+font_size = 48
+outline_size = 13
+outline_color = Color(0, 0, 0, 1)
+
+[node name="WinScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_n8atn")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.490196)
+
+[node name="Win" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -216.0
+offset_top = -61.5
+offset_right = 216.0
+offset_bottom = 13.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "YOU'RE WINNER!"
+label_settings = SubResource("LabelSettings_aty3i")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -39.0
+offset_top = 19.0
+offset_right = 39.0
+offset_bottom = 46.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_2q1no")
+text = "Okay..."
+
+[connection signal="pressed" from="Button" to="." method="OnButtonPressed"]
