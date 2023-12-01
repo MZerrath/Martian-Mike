@@ -14,6 +14,10 @@ config/name="Martian Mike"
 run/main_scene="res://scenes/level.tscn"
 config/features=PackedStringArray("4.1", "C#", "Forward Plus")
 
+[autoload]
+
+AudioPlayer="*res://scenes/audio_player.tscn"
+
 [display]
 
 window/size/viewport_width=480

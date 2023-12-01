@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://dmr5lob8wteqn"]
+
+[ext_resource type="AudioStream" uid="uid://dw8tktcjgno3" path="res://assets/audio/music.ogg" id="1_p4blt"]
+
+[node name="AudioPlayer" type="Node"]
+
+[node name="MusicPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("1_p4blt")
+autoplay = true
