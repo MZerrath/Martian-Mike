@@ -1,8 +1,14 @@
-[gd_scene load_steps=2 format=3 uid="uid://dmr5lob8wteqn"]
+[gd_scene load_steps=5 format=3 uid="uid://dmr5lob8wteqn"]
 
+[ext_resource type="Script" path="res://scripts/AudioPlayer.cs" id="1_blx0u"]
 [ext_resource type="AudioStream" uid="uid://dw8tktcjgno3" path="res://assets/audio/music.ogg" id="1_p4blt"]
+[ext_resource type="AudioStream" uid="uid://001cjtjcv2e7" path="res://assets/audio/hurt.wav" id="2_6eu0n"]
+[ext_resource type="AudioStream" uid="uid://cje7giwg0b8w" path="res://assets/audio/jump.wav" id="3_ge7jr"]
 
 [node name="AudioPlayer" type="Node"]
+script = ExtResource("1_blx0u")
+hurt = ExtResource("2_6eu0n")
+jump = ExtResource("3_ge7jr")
 
 [node name="MusicPlayer" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("1_p4blt")

@@ -14,10 +14,12 @@ public partial class Player : CharacterBody2D
     private float _direction = 0;
     private AnimatedSprite2D _animatedSprite;
     private bool _isActive = true;
+    private AudioPlayer _audioPlayer;
 
     public override void _Ready()
     {
         _animatedSprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
+        _audioPlayer = GetNode<AudioPlayer>("/root/AudioPlayer");
     }
 
     public override void _PhysicsProcess(double delta)
@@ -64,6 +66,7 @@ public partial class Player : CharacterBody2D
 
     public void Jump(float force)
     {
+        _audioPlayer.PlaySoundEffect("jump");
         _vector.Y = -force;
         Velocity = _vector;
     }

@@ -24,6 +24,7 @@ public partial class Level : Node2D
 
     private Player _player = null;
 	private Timer _timer = null;
+	private AudioPlayer _audioPlayer;
 
     // Called when the node enters the scene tree for the first time.
     public override void _Ready()
@@ -63,7 +64,9 @@ public partial class Level : Node2D
 		_timer.Timeout += OnLevelTimerTimeout;
 		AddChild(_timer);
 		_timer.Start();
-	}
+
+        _audioPlayer = GetNode<AudioPlayer>("/root/AudioPlayer");
+    }
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
@@ -82,13 +85,15 @@ public partial class Level : Node2D
     {
 		if (body is Player)
 		{
+			_audioPlayer.PlaySoundEffect("hurt");
             ResetPlayer();
         }
 	}
 
 	private void OnTrapTouchedPlayer()
 	{
-		ResetPlayer();
+        _audioPlayer.PlaySoundEffect("hurt");
+        ResetPlayer();
 	}
 
 	private void ResetPlayer()
@@ -129,6 +134,7 @@ public partial class Level : Node2D
 
             if (_timeLeft < 0)
             {
+                _audioPlayer.PlaySoundEffect("hurt");
                 ResetPlayer();
                 _timeLeft = levelTime;
                 _hud.SetTimeLabel(_timeLeft);
